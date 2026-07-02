@@ -1,0 +1,53 @@
+# ============================================================
+#  HUD Radar - Configuration
+#  Edit these values, then restart the app for changes to apply.
+# ============================================================
+
+# Your location (decimal degrees). Positive = North/East, Negative = South/West.
+# Example below is Seattle, WA. Replace with your own coordinates.
+latitude: 12.926636
+longitude: 77.722285
+
+# Radar range in kilometers. Aircraft farther than this are hidden.
+radius_km: 100
+
+# How often to pull fresh flight data, in seconds (the refresh interval).
+# OpenSky anonymous access is rate-limited; keep this >= 10.
+refresh_seconds: 10
+
+# Where the live flight data comes from, plus offline caching.
+data:
+  # Primary source: "opensky" or "adsblol".
+  #   opensky  - OpenSky Network (can use your credentials below; rate-limited when anonymous)
+  #   adsblol  - adsb.lol community feed (free, no login, no hard rate limit)
+  source: opensky
+  # Fallback source used automatically when the primary fails / is rate-limited.
+  # Set to null to disable fallback.
+  fallback: adsblol
+  # Keep showing the last successful data (from disk) when ALL live sources fail,
+  # up to this age in seconds. Set to 0 to disable disk cache.
+  cache_max_age_seconds: 180
+
+# Distance unit shown on labels/rings: "km" or "nm" (nautical miles)
+units: km
+
+window:
+  # Diameter of the radar scope in pixels.
+  size: 560
+  # Overall window opacity (0.0 transparent .. 1.0 solid).
+  opacity: 0.88
+  # Keep the HUD on top of every other window.
+  always_on_top: true
+  # Let mouse clicks pass through to windows underneath (HUD becomes non-interactive).
+  # When true you cannot drag/close with the mouse - use the hotkeys.
+  click_through: false
+  # Position on screen. Use null to auto-center, or set x/y pixels from top-left.
+  x: null
+  y: null
+
+# Optional OpenSky Network credentials for higher rate limits.
+# Register (free) at https://opensky-network.org/ then fill these in.
+# Leave blank to use anonymous (limited) access.
+opensky:
+  username: ""
+  password: ""
